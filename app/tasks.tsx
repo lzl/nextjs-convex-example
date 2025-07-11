@@ -9,7 +9,14 @@ export function Tasks(props: {
   const tasks = usePreloadedQuery(props.preloadedTasks);
   return (
     <div>
-      {tasks?.map(({ _id, text }) => <div key={_id}>{text}</div>)}
+      {tasks?.map(({ _id, text, isCompleted }) => (
+        <div key={_id}>
+          <span style={{ textDecoration: isCompleted ? 'line-through' : 'none' }}>
+            {text}
+          </span>
+          {isCompleted && ' ✓'}
+        </div>
+      ))}
     </div>
   );
 }
