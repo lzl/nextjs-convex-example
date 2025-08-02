@@ -1,7 +1,7 @@
 "use client";
 
-import { Preloaded, usePreloadedQuery } from "convex/react";
-import { api } from "@/convex/_generated/api";
+import { type Preloaded, usePreloadedQuery } from "convex/react";
+import type { api } from "@/convex/_generated/api";
 
 export function Tasks(props: {
   preloadedTasks: Preloaded<typeof api.tasks.get>;
@@ -11,10 +11,12 @@ export function Tasks(props: {
     <div>
       {tasks?.map(({ _id, text, isCompleted }) => (
         <div key={_id}>
-          <span style={{ textDecoration: isCompleted ? 'line-through' : 'none' }}>
+          <span
+            style={{ textDecoration: isCompleted ? "line-through" : "none" }}
+          >
             {text}
           </span>
-          {isCompleted && ' ✓'}
+          {isCompleted && " ✓"}
         </div>
       ))}
     </div>
